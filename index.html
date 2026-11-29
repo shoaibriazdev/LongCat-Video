@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LongCat-Video guide: install and run the free open-source AI video model</title>
+<meta name="description" content="A step-by-step guide to installing and running LongCat-Video, Meituan's free open-source 13.6B AI video generation model: text-to-video, image-to-video, video continuation, long video and avatar video.">
+<link rel="canonical" href="https://shoaibriazdev.github.io/LongCat-Video/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LongCat-Video guide: install and run the free open-source AI video model">
+<meta property="og:description" content="How to install and run LongCat-Video for text-to-video, image-to-video, long video and avatar video. Unofficial guide with links to the official model.">
+<meta property="og:url" content="https://shoaibriazdev.github.io/LongCat-Video/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "LongCat-Video guide: install and run the free open-source AI video model",
+  "description": "Step-by-step guide to installing and running LongCat-Video, Meituan's open-source AI video generation model.",
+  "author": { "@type": "Person", "name": "Shoaib Riaz", "url": "https://github.com/shoaibriazdev" },
+  "about": { "@type": "SoftwareApplication", "name": "LongCat-Video", "author": { "@type": "Organization", "name": "Meituan" },
+             "url": "https://github.com/meituan-longcat/LongCat-Video", "license": "https://opensource.org/licenses/MIT",
+             "applicationCategory": "MultimediaApplication" },
+  "url": "https://shoaibriazdev.github.io/LongCat-Video/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is LongCat-Video free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The code is released by Meituan under the MIT licence and the model weights can be downloaded from Hugging Face. You need your own GPU hardware to run it." } },
+    { "@type": "Question", "name": "What can LongCat-Video generate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Text-to-video, image-to-video, video continuation, minutes-long videos and interactive video. The LongCat-Video-Avatar models add audio-driven talking-avatar video." } },
+    { "@type": "Question", "name": "Can I run LongCat-Video on a normal laptop?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not realistically. It is a 13.6-billion-parameter model and the official instructions use an NVIDIA GPU with CUDA 12.4 and torchrun. Check the official repository for current hardware guidance." } },
+    { "@type": "Question", "name": "Who made LongCat-Video?",
+      "acceptedAnswer": { "@type": "Answer", "text": "LongCat-Video is made by Meituan's LongCat team. This page is an unofficial guide and is not affiliated with Meituan." } }
+  ]
+}
+</script>
+<style>
+:root { --bg:#fbfaf7; --surface:#fff; --text:#1b1a17; --muted:#5f5b52; --line:#e4e0d6; --accent:#1f6f5c; --accent-text:#fff; --code-bg:#f1eee6; --warn:#fff6dc; --warn-line:#e8d48f; }
+@media (prefers-color-scheme: dark) { :root { --bg:#131412; --surface:#1c1d1b; --text:#eef0ea; --muted:#a6aaa0; --line:#30332e; --accent:#5ccfb0; --accent-text:#0b1f1a; --code-bg:#232521; --warn:#2b2614; --warn-line:#5c5023; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+.wrap { max-width: 820px; margin: 0 auto; padding: 0 16px; }
+header.top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:18px 0; font-size:.95rem; }
+header.top a { text-decoration:none; font-weight:600; }
+a { color: var(--accent); }
+h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height:1.12; letter-spacing:-.025em; margin: 18px 0 14px; text-wrap: balance; }
+.lead { font-size:1.12rem; color:var(--muted); margin:0 0 20px; }
+.notice { background:var(--warn); border:1px solid var(--warn-line); border-radius:12px; padding:12px 16px; font-size:.95rem; margin: 0 0 22px; }
+.btns { display:flex; flex-wrap:wrap; gap:10px; margin: 0 0 10px; }
+.btn { display:inline-block; padding:11px 18px; border-radius:10px; font-weight:700; text-decoration:none; border:2px solid var(--accent); }
+.btn.primary { background:var(--accent); color:var(--accent-text); }
+section { border-top:1px solid var(--line); padding: 34px 0 10px; }
+h2 { font-size:1.5rem; letter-spacing:-.015em; margin:0 0 14px; }
+h3 { font-size:1.08rem; margin: 22px 0 8px; }
+ul { padding-left: 1.2em; }
+li { margin: 0 0 6px; }
+code, pre { font-family: ui-monospace,"Cascadia Code",Consolas,monospace; background:var(--code-bg); border-radius:8px; }
+code { padding: 2px 6px; font-size: .9em; }
+pre { padding: 14px 16px; overflow-x:auto; font-size:.86rem; line-height:1.5; margin: 0 0 14px; }
+pre code { background:none; padding:0; }
+table { width:100%; border-collapse:collapse; font-size:.95rem; }
+th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+.tablewrap { overflow-x:auto; }
+details { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin:0 0 10px; }
+summary { font-weight:700; cursor:pointer; }
+details p { color:var(--muted); margin:8px 0 2px; }
+footer { border-top:1px solid var(--line); margin-top:30px; padding: 24px 0 44px; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <span>Unofficial guide by <a href="https://github.com/shoaibriazdev">Shoaib Riaz</a></span>
+  <a href="https://github.com/meituan-longcat/LongCat-Video">Official repo</a>
+</header>
+
+<main>
+<h1>LongCat-Video guide: install and run the free open-source AI video model</h1>
+<p class="lead">LongCat-Video is a 13.6-billion-parameter video generation model from Meituan. One model handles text-to-video, image-to-video and video continuation, and it can generate minutes-long 720p, 30fps videos. This page walks you through installing it and running each mode.</p>
+
+<p class="notice"><strong>Unofficial guide.</strong> LongCat-Video is made by Meituan's LongCat team and released under the MIT licence. This guide is not affiliated with Meituan. For the latest code and instructions, always check the <a href="https://github.com/meituan-longcat/LongCat-Video">official repository</a>.</p>
+
+<div class="btns">
+  <a class="btn primary" href="https://github.com/meituan-longcat/LongCat-Video">Get the code (official)</a>
+  <a class="btn" href="https://huggingface.co/meituan-longcat/LongCat-Video">Model on Hugging Face</a>
+  <a class="btn" href="https://arxiv.org/abs/2510.22200">Technical report</a>
+</div>
+
+<section>
+  <h2>What LongCat-Video can do</h2>
+  <ul>
+    <li><strong>Text-to-video:</strong> write a prompt, get a video.</li>
+    <li><strong>Image-to-video:</strong> animate a still image.</li>
+    <li><strong>Video continuation:</strong> extend an existing clip.</li>
+    <li><strong>Long video:</strong> minutes-long videos without colour drift, because the model is pretrained on continuation.</li>
+    <li><strong>Interactive video:</strong> steer the video as it is generated.</li>
+    <li><strong>Avatar video:</strong> the LongCat-Video-Avatar models turn audio plus text or an image into a talking-avatar video.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What you need</h2>
+  <ul>
+    <li>An <strong>NVIDIA GPU</strong> with CUDA. The official setup installs PyTorch 2.6 for CUDA 12.4. A 13.6B model needs a large amount of GPU memory, so a normal laptop is not enough.</li>
+    <li><strong>conda</strong> with Python 3.10.</li>
+    <li>Plenty of disk space for the model weights from Hugging Face.</li>
+  </ul>
+  <p>No GPU? You can rent one by the hour from a cloud GPU provider and follow the same steps there.</p>
+</section>
+
+<section>
+  <h2>Step 1: get the code</h2>
+<pre><code>git clone --single-branch --branch main https://github.com/meituan-longcat/LongCat-Video
+cd LongCat-Video</code></pre>
+</section>
+
+<section>
+  <h2>Step 2: install the dependencies</h2>
+<pre><code>conda create -n longcat-video python=3.10
+conda activate longcat-video
+
+# PyTorch for CUDA 12.4 (change it to match your CUDA version)
+pip install torch==2.6.0+cu124 torchvision==0.21.0+cu124 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+
+# FlashAttention 2
+pip install ninja psutil packaging
+pip install flash_attn==2.7.4.post1
+
+# everything else
+pip install -r requirements.txt</code></pre>
+  <p>For the avatar models you also need:</p>
+<pre><code>conda install -c conda-forge librosa ffmpeg
+pip install -r requirements_avatar.txt</code></pre>
+  <p>FlashAttention 2 is on by default. To use FlashAttention 3 or xformers instead, change <code>./weights/LongCat-Video/dit/config.json</code> after installing them.</p>
+</section>
+
+<section>
+  <h2>Step 3: download the model</h2>
+<pre><code>pip install "huggingface_hub[cli]"
+huggingface-cli download meituan-longcat/LongCat-Video --local-dir ./weights/LongCat-Video</code></pre>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>Model</th><th>Use it for</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://huggingface.co/meituan-longcat/LongCat-Video">LongCat-Video</a></td><td>Text-to-video, image-to-video, continuation, long and interactive video</td></tr>
+      <tr><td><a href="https://huggingface.co/meituan-longcat/LongCat-Video-Avatar">LongCat-Video-Avatar</a></td><td>Single- and multi-character audio-driven avatar video</td></tr>
+      <tr><td><a href="https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5">LongCat-Video-Avatar-1.5</a></td><td>Avatar video with a Whisper audio encoder and faster inference</td></tr>
+      <tr><td><a href="https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6">LongCat-Video-Avatar-1.6</a></td><td>More natural mouth movement and fewer errors in long avatar videos</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Download only the models you plan to use; each one is large.</p>
+</section>
+
+<section>
+  <h2>Step 4: generate a video</h2>
+  <p>Each mode has its own demo script. On a single GPU:</p>
+  <h3>Text-to-video</h3>
+<pre><code>torchrun run_demo_text_to_video.py --checkpoint_dir=./weights/LongCat-Video --enable_compile</code></pre>
+  <h3>Image-to-video</h3>
+<pre><code>torchrun run_demo_image_to_video.py --checkpoint_dir=./weights/LongCat-Video --enable_compile</code></pre>
+  <h3>Video continuation</h3>
+<pre><code>torchrun run_demo_video_continuation.py --checkpoint_dir=./weights/LongCat-Video --enable_compile</code></pre>
+  <h3>Long video</h3>
+<pre><code>torchrun run_demo_long_video.py --checkpoint_dir=./weights/LongCat-Video --enable_compile</code></pre>
+  <h3>Interactive video</h3>
+<pre><code>torchrun run_demo_interactive_video.py --checkpoint_dir=./weights/LongCat-Video --enable_compile</code></pre>
+  <h3>With two GPUs</h3>
+  <p>Add <code>--nproc_per_node=2</code> and <code>--context_parallel_size=2</code>, for example:</p>
+<pre><code>torchrun --nproc_per_node=2 run_demo_text_to_video.py --context_parallel_size=2 --checkpoint_dir=./weights/LongCat-Video --enable_compile</code></pre>
+  <h3>A simple web interface</h3>
+<pre><code>streamlit run ./run_streamlit.py --server.fileWatcherType none --server.headless=false</code></pre>
+  <p>The avatar models have their own scripts (<code>run_demo_avatar_single_audio_to_video.py</code> and <code>run_demo_avatar_multi_audio_to_video.py</code>). Their exact options per version are listed in the <a href="https://github.com/meituan-longcat/LongCat-Video#run-longcat-video-avatar">official README</a>.</p>
+</section>
+
+<section>
+  <h2>Questions</h2>
+  <details><summary>Is LongCat-Video free?</summary><p>Yes. Meituan released the code under the MIT licence, and the model weights are downloadable from Hugging Face. You pay only for the GPU you run it on.</p></details>
+  <details><summary>Can I run it on a normal laptop?</summary><p>Not realistically. It is a 13.6-billion-parameter model and the official setup uses an NVIDIA GPU with CUDA 12.4. Check the official repository for current hardware guidance.</p></details>
+  <details><summary>Can I use the videos on YouTube?</summary><p>The code is MIT-licensed. Check the licence on each model's Hugging Face page for the weights, and follow YouTube's rules on disclosing realistic AI-generated content.</p></details>
+  <details><summary>Who made LongCat-Video?</summary><p>Meituan's LongCat team. This page is an unofficial guide by Shoaib Riaz and is not affiliated with Meituan.</p></details>
+</section>
+
+<section>
+  <h2>Want the whole YouTube video made for you?</h2>
+  <p>LongCat-Video generates video clips. If you want a tool that also writes the script, records voices, edits, makes the thumbnail and SEO, and uploads to YouTube, see <a href="https://shoaibriazdev.github.io/ai-youtube-automation/">AI YouTube Automation</a>, a free open-source project by the author of this guide.</p>
+</section>
+</main>
+
+<footer>
+  Unofficial guide by Shoaib Riaz. LongCat-Video is © 2025 Meituan and released under the MIT licence; model names and logos belong to their owners. Commands on this page are taken from the official README at the time of writing.
+</footer>
+
+</div>
+</body>
+</html>
